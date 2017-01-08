@@ -8,6 +8,7 @@ Supports Citadel, Bastion and JukeAlert plugins.
   * [Bridge/gates drawing and undrawing](#bridgegates-drawing-and-undrawing)
   * [Transfer power between adjacent gearblocks](#transfer-power-between-adjacent-gearblocks)
   * [What is happening if link is in drawn state and gearblock is broken](#what-is-happening-if-link-is-in-drawn-state-and-gearblock-is-broken)
+  * [Timer](#timer)
 * [Interaction with Citadel plugin](#interaction-with-citadel-plugin)
 * [Interaction with Bastion plugin](#interaction-with-bastion-plugin)
 * [Interaction with JukeAlert plugin](#interaction-with-jukealert-plugin)
@@ -94,6 +95,19 @@ If Citadel plugin is installed then following rules are applied:
 
 After bridge undrawn - all bridge blocks will have the same reinforcements as before drawing (i.e. reinforcement is not lost)
 
+### Timer
+
+Starting from version 1.0.10 was introduced new function Timer.
+It allows automatically to activate gearblock after some time after player activated it.
+This could be useful for example to close gates after some time when player entered castle or recharge trap without complicated redstone schema.
+
+For enabling timer is used following command: /cg timer.  
+Player should enter command and then left click to the gearblock.
+Repeated click will remove timer.
+It is enough to apply timer only to one "activating" gearblock - on activation it will spread timer function together with signal to adjacent gearblocks.
+
+For more details look at the [Commands](#commands) section
+
 ## Interaction with Bastion plugin
 
 If Bastion plugin is installed then following rules are applied:
@@ -113,12 +127,15 @@ If level triggering is enabled for JukeAlert (by command /jaToggleLevers 1) then
 
 This allows to build traps for reinforced bridges, for example: https://youtu.be/YnK38FEC9Io
 
+New timer function allows to recharge trap without complicated redstone schema.
+
 ## Commands
 
 |Command|Description|
 |---|-------|
 |/cg create, /gear|Left click with stick to the block - gold ingot will be consumed and block will be registered as gearblock|
 |/cg link, /link|Left click with stick to the non-linked gearblock - will try to create link with the gearblock opposite to clicked block face. If left clicked linked gearblock - it will remove link|
+|/cg timer|Left click to the gearblock will set or remove timer.<br>It accepts **period in seconds** as first optional parameter and **operation** as second optional parameter<br>For example: /cg timer 5 DRAW.<br>By default **period in seconds** = 5 and **operation** = UNDRAW (default values could be changed in config)<br>**Operation** could have one of the following values:<br>- DRAW - bridge/gates will be drawn when timer activates. If it is already in drawn state - then operation ignored.<br>- UNDRAW - bridge/gates will be undrawn when timer activates.<br>- REVERT - bridge/gates state will be reverted when timer activates.|
 |/cg info|Left click to the block will show if this is gearblock or bridge block|
 
 ## Installation
