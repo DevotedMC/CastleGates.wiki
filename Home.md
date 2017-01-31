@@ -9,6 +9,7 @@ Supports Citadel, Bastion and JukeAlert plugins.
   * [Transfer power between adjacent gearblocks](#transfer-power-between-adjacent-gearblocks)
   * [What is happening if link is in drawn state and gearblock is broken](#what-is-happening-if-link-is-in-drawn-state-and-gearblock-is-broken)
   * [Timer](#timer)
+  * [Lock](#lock)
 * [Interaction with Citadel plugin](#interaction-with-citadel-plugin)
 * [Interaction with Bastion plugin](#interaction-with-bastion-plugin)
 * [Interaction with JukeAlert plugin](#interaction-with-jukealert-plugin)
@@ -82,19 +83,6 @@ In this case link could be restored if player will put new gearblock instead of 
 
 If both gearblocks are broken - then such link could not be restored and bridge blocks are lost.
 
-## Interaction with Citadel plugin
-
-If Citadel plugin is installed then following rules are applied:
-
-1. Bridge/gates could be drawn only if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
-  - Has DOORS permission on all gearblocks of the bridge
-  - Has DOORS permission on all bridge blocks (i.e. blocks between gearblocks)
-
-2. Bridge/gates could be undrawn if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
-  - Has DOORS access on all gearblocks of the bridge
-
-After bridge undrawn - all bridge blocks will have the same reinforcements as before drawing (i.e. reinforcement is not lost)
-
 ### Timer
 
 Starting from version 1.0.10 was introduced new function Timer.
@@ -107,6 +95,29 @@ Repeated click will remove timer.
 It is enough to apply timer only to one "activating" gearblock - on activation it will spread timer function together with signal to adjacent gearblocks.
 
 For more details look at the [Commands](#commands) section
+
+### Lock
+
+When gearblock is powered then this gearblock (let's name it "lock gearblock"), gearblocks to where power [was transferred](#transfer-power-between-adjacent-gearblocks) and it's links are marked as **locked**.
+
+When gearblock or link is locked it cannot be activated and change state.
+
+Gearblocks and links are becoming unlocked either when "lock gearblock" is unpowered or if one or more gearblocks in "locked gearblocks list" were changed (block broken or link deleted).
+
+This feature could be especially useful when CastleGates is using together with Citadel plugin and player want to prevent other unwanted player to open gates using "redstone proximity" (look at rule 1 of Citadel integration description)
+
+## Interaction with Citadel plugin
+
+If Citadel plugin is installed then following rules are applied:
+
+1. Bridge/gates could be drawn only if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
+  - Has DOORS permission on all gearblocks of the bridge
+  - Has DOORS permission on all bridge blocks (i.e. blocks between gearblocks)
+
+2. Bridge/gates could be undrawn if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
+  - Has DOORS access on all gearblocks of the bridge
+
+After bridge undrawn - all bridge blocks will have the same reinforcements as before drawing (i.e. reinforcement is not lost)
 
 ## Interaction with Bastion plugin
 
