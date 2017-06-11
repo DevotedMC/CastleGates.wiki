@@ -9,7 +9,9 @@ Supports Citadel, Bastion and JukeAlert plugins.
   * [Transfer power between adjacent gearblocks](#transfer-power-between-adjacent-gearblocks)
   * [What is happening if link is in drawn state and gearblock is broken](#what-is-happening-if-link-is-in-drawn-state-and-gearblock-is-broken)
   * [Timer](#timer)
+  * [Door mode for timer](#door-mode-for-timer)
   * [Lock](#lock)
+  * [Simple activation](#simple-activation)
 * [Interaction with Citadel plugin](#interaction-with-citadel-plugin)
 * [Interaction with Bastion plugin](#interaction-with-bastion-plugin)
 * [Interaction with JukeAlert plugin](#interaction-with-jukealert-plugin)
@@ -30,7 +32,8 @@ Activate it one more time - bridge will be undrawn.
 Simple bridge: https://youtu.be/RCpiQysWPTU  
 Advanced bridge: https://youtu.be/HyUKJfbJeP4  
 Gates: https://youtu.be/-2Zu8b-rgPc  
-Trap: https://youtu.be/YnK38FEC9Io   
+Trap: https://youtu.be/YnK38FEC9Io  
+Simplified trap with using of timer: https://youtu.be/vVHN2fF5sFo  
 Lockable vertical entrance: https://youtu.be/AyYhgpD6IJk  
 
 ## Behavior
@@ -93,8 +96,14 @@ For enabling timer is used following command: /cg timer.
 Player should enter command and then left click to the gearblock.
 Repeated click will remove timer.
 It is enough to apply timer only to one "activating" gearblock - on activation it will spread timer function together with signal to adjacent gearblocks.
+Timer will be activated once gearblock is activated (exclusion is DOOR mode)
 
 For more details look at the [Commands](#commands) section
+
+### Door mode for timer
+
+DOOR mode could be used to activate timer once gearblock is deactivated i.e. redstone signal is off.
+This is useful to simulate behavior of doors activated by pressure plates.
 
 ### Lock
 
@@ -106,16 +115,20 @@ Gearblocks and links are becoming unlocked either when "lock gearblock" is unpow
 
 This feature could be especially useful when CastleGates is using together with Citadel plugin and player want to prevent other unwanted player to open gates using "redstone proximity" (look at rule 1 of Citadel integration description)
 
+### Simple activation
+
+When construction consists of only two gearblocks and bridge blocks between them - then it could be opened by right clicking to bridge block.
+
 ## Interaction with Citadel plugin
 
 If Citadel plugin is installed then following rules are applied:
 
 1. Bridge/gates could be drawn only if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
-  - Has DOORS permission on all gearblocks of the bridge
-  - Has DOORS permission on all bridge blocks (i.e. blocks between gearblocks)
+  - Has DOORS permission on all gearblocks of the bridge and ALL gearblocks reinforced by the same group
+  - Has DOORS permission on all bridge blocks (i.e. blocks between gearblocks) and ALL bridge blocks reinforced by the same group as gearblock
 
 2. Bridge/gates could be undrawn if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
-  - Has DOORS access on all gearblocks of the bridge
+  - Has DOORS access on all gearblocks of the bridge and ALL gearblocks have the same group
 
 After bridge undrawn - all bridge blocks will have the same reinforcements as before drawing (i.e. reinforcement is not lost)
 
@@ -140,14 +153,17 @@ This allows to build traps for reinforced bridges, for example: https://youtu.be
 
 New timer function allows to recharge trap without complicated redstone schema.
 
+The same rule is working for bastions.
+
 ## Commands
 
 |Command|Description|
 |---|-------|
 |/cg create, /gear|Left click with stick to the block - gold ingot will be consumed and block will be registered as gearblock|
 |/cg link, /link|Left click with stick to the non-linked gearblock - will try to create link with the gearblock opposite to clicked block face. If left clicked linked gearblock - it will remove link|
-|/cg timer|Left click to the gearblock will set or remove timer.<br>It accepts **period in seconds** as first optional parameter and **operation** as second optional parameter<br>For example: /cg timer 5 DRAW.<br>By default **period in seconds** = 5 and **operation** = UNDRAW (default values could be changed in config)<br>**Operation** could have one of the following values:<br>- DRAW - bridge/gates will be drawn when timer activates. If it is already in drawn state - then operation ignored.<br>- UNDRAW - bridge/gates will be undrawn when timer activates.<br>- REVERT - bridge/gates state will be reverted when timer activates.|
+|/cg timer|Parameters: <strong>&#91;&#60;period in seconds&#62; &#91;draw &#124; undraw &#124; revert &#93;&#93; &#91;door&#93;</strong><br>Left click to the gearblock will set or remove timer.<br>For example: /cg timer 5 DRAW.<br>By default **period in seconds** = 5 and **operation** = UNDRAW (default values could be changed in config)<br>**Operation** could have one of the following values:<br>- DRAW - bridge/gates will be drawn when timer activates. If it is already in drawn state - then operation ignored.<br>- UNDRAW - bridge/gates will be undrawn when timer activates.<br>- REVERT - bridge/gates state will be reverted when timer activates.<br>When used **DOOR** mode then timer will be activated after gearblock unpowered.<br>When used command **/cg timer door** then will be used **period in seconds** = 1 and **operation** = UNDRAW|
 |/cg info|Left click to the block will show if this is gearblock or bridge block|
+|/cg reload|Reloads all gearblocks and links and restart helper threads. Could be used only from server's console|
 
 ## Installation
 
