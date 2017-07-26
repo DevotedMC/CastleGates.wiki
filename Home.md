@@ -132,12 +132,16 @@ If Citadel plugin is installed then following rules are applied:
 
 After bridge undrawn - all bridge blocks will have the same reinforcements as before drawing (i.e. reinforcement is not lost)
 
+By default gearblock could be created for non-reinforced block.  
+But if config option "Settings.GearblockMustBeReinforced" set to "true" then block must be reinforced before it could be marked as gearblock.
+
 ## Interaction with Bastion plugin
 
 If Bastion plugin is installed then following rules are applied:
 
-1. Bridge/gates could be undrawn if any player within radius 7 blocks (could be changed in Citadel's plugin) from gearblock which was powered:
-  - Has BASTION_BRIDGE_UNDRAW permission in bastion group if bridge's AIR blocks are located in bastioned area.
+1. Bridge/gates could be undrawn if any player within radius 7 blocks (could be changed via config) from gearblock which was powered:
+  - Either has BASTION_BRIDGE_UNDRAW permission in bastion group if bridge's AIR blocks are located in bastioned area.
+  - Or bridge/gates construction was reinforced by group which was added to bastion group as "allowed"
 
 BASTION_BRIDGE_UNDRAW permission by default is granted to MEMBERS.
 
