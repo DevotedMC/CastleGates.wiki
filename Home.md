@@ -32,8 +32,7 @@ Activate it one more time - bridge will be undrawn.
 Simple bridge: https://youtu.be/RCpiQysWPTU  
 Advanced bridge: https://youtu.be/HyUKJfbJeP4  
 Gates: https://youtu.be/-2Zu8b-rgPc  
-Trap: https://youtu.be/YnK38FEC9Io  
-Simplified trap with using of timer: https://youtu.be/vVHN2fF5sFo  
+Trap: https://youtu.be/vVHN2fF5sFo  
 Lockable vertical entrance: https://youtu.be/AyYhgpD6IJk  
 
 ## Behavior
